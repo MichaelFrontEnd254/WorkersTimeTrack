@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Tracking System</title>
+    <link rel="stylesheet" href="CSS/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css" integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+    <video src="1115173_Cleaning_Indoor_3840x2160.mp4" autoplay muted loop></video>
+    <div class="container">
+        <!-- Sign Up Form -->
+        <div id="signupForm">
+            <div class="top">
+                <i class="ri-group-2-fill"></i>
+                <span class="logo-text">TopClass Cleaners</span>
+            </div>
+
+            <p class="descr">Topclass Cleaners time tracking and management system</p>
+
+            <h1>Create Account</h1>
+            <div id="signupError" class="error-message hidden"></div>
+            <div class="form-group">
+                <label for="signupName">Full Name</label>
+                <input type="text" id="signupName" required>
+            </div>
+            <div class="form-group">
+                <label for="signupEmail">Email</label>
+                <input type="email" id="signupEmail" required>
+            </div>
+            <div class="form-group">
+                <label for="signupPassword">Password</label>
+                <input type="password" id="signupPassword" required>
+            </div>
+            <div class="form-group">
+                <label for="signupRole">Role</label>
+                <select id="signupRole" style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px;">
+                    <option value="employee">Employee</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+            <button onclick="signUp()">Sign Up</button>
+            <button class="link-button" onclick="showLogin()">Already have an account? Login</button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="loginForm" class="hidden">
+            <div class="top">
+                <i class="ri-group-2-fill"></i>
+                <span class="logo-text">TopClass Cleaners</span>
+            </div>
+
+            <p class="descr">Topclass Cleaners time tracking and management system</p>
+            
+            <h1>Login</h1>
+            <div id="loginError" class="error-message hidden"></div>
+            <div class="form-group">
+                <label for="loginEmail">Email</label>
+                <input type="email" id="loginEmail" required>
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" required>
+            </div>
+            <button onclick="login()">Login</button>
+            <button class="link-button" onclick="showSignup()">Don't have an account? Sign Up</button>
+        </div>
+
+        <!-- Employee Dashboard -->
+        <div id="employeeDashboard" class="hidden">
+            <div class="welcome-message">
+                <h2 id="welcomeMessage"></h2>
+            </div>
+
+            <div class="status-card">
+                <h3>Current Status</h3>
+                <div id="clockStatus"></div>
+            </div>
+
+            <div>
+                <button onclick="clockIn()" id="clockInBtn">Clock In</button>
+                <button onclick="clockOut()" id="clockOutBtn" class="btn-secondary" disabled>Clock Out</button>
+                <button onclick="signOut()" class="btn-danger">Sign Out</button>
+            </div>
+
+            <h2 style="margin-top: 30px;">Your Work Hours</h2>
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <h3>Today's Hours</h3>
+                    <div class="value" id="todayHours">0.00</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Sessions</h3>
+                    <div class="value" id="totalSessions">0</div>
+                </div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Clock In</th>
+                        <th>Clock Out</th>
+                        <th>Hours Worked</th>
+                    </tr>
+                </thead>
+                <tbody id="workHistory"></tbody>
+            </table>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminDashboard" class="hidden">
+            <div class="welcome-message">
+                <h2 id="adminWelcomeMessage"></h2>
+            </div>
+
+            <div>
+                <button onclick="signOut()" class="btn-danger">Sign Out</button>
+            </div>
+
+            <h2 style="margin-top: 30px;">Employee Status</h2>
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <h3>Currently Clocked In</h3>
+                    <div class="value" id="activeEmployees">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Employees</h3>
+                    <div class="value" id="totalEmployees">0</div>
+                </div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Last Clock In</th>
+                        <th>Last Clock Out</th>
+                    </tr>
+                </thead>
+                <tbody id="employeeList"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="JS/index.js"></script>
+</body>
+</html>
